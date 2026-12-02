@@ -1,5 +1,116 @@
 {
-  "actualizado_utc": "2026-12-02 05:37 UTC",
-  "total": 0,
-  "convocatorias": []
+  "actualizado_utc": "2026-12-02 14:23 UTC",
+  "total": 10,
+  "convocatorias": [
+    {
+      "id": "cabildo-gc-adm-local-2026",
+      "titulo": "Convocatoria 1 plaza de Administración Local (Turno Libre)",
+      "institucion": "Cabildo Insular de Gran Canaria",
+      "categoria": "Administrativo (C1)",
+      "estado": "Abierta",
+      "fuente": "BOE / Cabildo GC",
+      "fecha": "2026-11-20",
+      "resumen": "Plazo de presentación de solicitudes abierto hasta el 21 de diciembre de 2026.",
+      "url": "https://cabildo.grancanaria.com/web/portal/empleo-publico"
+    },
+    {
+      "id": "gobcan-admin-c1-2026",
+      "titulo": "Cuerpo Administrativo (Subgrupo C1) — Turno Libre",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Administrativo (C1)",
+      "estado": "En curso",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-10-17",
+      "resumen": "Plazo de inscripción cerrado. Ejercicio único celebrado; proceso en fase de revisión y plantillas.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/"
+    },
+    {
+      "id": "gobcan-tic-2026",
+      "titulo": "Cuerpo Superior / Gestión — Tecnologías de la Información (Turno Libre)",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Informática / TIC",
+      "estado": "En curso",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-11-25",
+      "resumen": "Inscripción cerrada en abril de 2026. Actualmente en fase de tercer ejercicio.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/TECNOLOGIAS-DE-LA-INFORMACION-Turno-Libre-00001/"
+    },
+    {
+      "id": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/",
+      "titulo": "Convocatorias 2026",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Empleo Público General",
+      "estado": "En curso",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-12-02",
+      "resumen": "Proceso selectivo registrado en el portal de Función Pública del Gobierno de Canarias.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/"
+    },
+    {
+      "id": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2024/",
+      "titulo": "Convocatorias 2024",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Empleo Público General",
+      "estado": "En curso",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-12-02",
+      "resumen": "Proceso selectivo registrado en el portal de Función Pública del Gobierno de Canarias.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2024/"
+    },
+    {
+      "id": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/Ingenieros_Industriales_2018/",
+      "titulo": "Ingenieros Industriales",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Empleo Público General",
+      "estado": "En curso",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-12-02",
+      "resumen": "Proceso selectivo registrado en el portal de Función Pública del Gobierno de Canarias.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/Ingenieros_Industriales_2018/"
+    },
+    {
+      "id": "lpgc-aux-c2-2026",
+      "titulo": "Plazas de Auxiliar Administrativo (Subgrupo C2)",
+      "institucion": "Ayuntamiento de Las Palmas de Gran Canaria",
+      "categoria": "Auxiliar Administrativo (C2)",
+      "estado": "Pasada / Finalizada",
+      "fuente": "Ayto. Las Palmas GC",
+      "fecha": "2026-11-16",
+      "resumen": "Plazo cerrado y ejercicio celebrado en noviembre de 2026.",
+      "url": "https://www.laspalmasgc.es/es/la-ciudad/empleo-publico/"
+    },
+    {
+      "id": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/Proceso-de-Estabilizacion-de-Personal/",
+      "titulo": "Estabilización de Personal",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Empleo Público General",
+      "estado": "Pasada / Finalizada",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-12-02",
+      "resumen": "Proceso selectivo registrado en el portal de Función Pública del Gobierno de Canarias.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/Proceso-de-Estabilizacion-de-Personal/"
+    },
+    {
+      "id": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2023/",
+      "titulo": "Convocatorias 2023",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Empleo Público General",
+      "estado": "Pasada / Finalizada",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-12-02",
+      "resumen": "Proceso selectivo registrado en el portal de Función Pública del Gobierno de Canarias.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2023/"
+    },
+    {
+      "id": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2022/",
+      "titulo": "Convocatorias 2022",
+      "institucion": "Gobierno de Canarias",
+      "categoria": "Empleo Público General",
+      "estado": "Pasada / Finalizada",
+      "fuente": "Función Pública Canarias",
+      "fecha": "2026-12-02",
+      "resumen": "Proceso selectivo registrado en el portal de Función Pública del Gobierno de Canarias.",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2022/"
+    }
+  ]
 }
