@@ -263,8 +263,9 @@
         </select>
         <select id="estadoSelect" onchange="filtrar()">
           <option value="">Todos los estados</option>
-          <option value="ABIERTA">Posible plazo / Convocatoria</option>
-          <option value="CURSO">En curso / Listas / Examen</option>
+          <option value="Abierta">Abiertas (plazo activo)</option>
+          <option value="En curso">En curso (exámenes / listas)</option>
+          <option value="Pasada / Finalizada">Pasadas / Finalizadas</option>
         </select>
       </div>
     </div>
@@ -362,8 +363,7 @@
         if (chipActivo === "TIC" && !cat.includes("informática") && !titulo.includes("informát") && !titulo.includes("tecnolog")) return false;
         if (chipActivo === "BOLSA" && !cat.includes("bolsa") && !titulo.includes("reserva") && !titulo.includes("bolsa")) return false;
 
-        if (estado === "ABIERTA" && !est.includes("abierto") && !est.includes("convocatoria")) return false;
-        if (estado === "CURSO" && (est.includes("abierto") || est.includes("convocatoria"))) return false;
+        if (estado && (x.estado || "") !== estado) return false;
 
         return true;
       });
