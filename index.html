@@ -162,7 +162,8 @@
     .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .badge-open { background: var(--green-bg); color: var(--green-text); }
     .badge-proc { background: var(--amber-bg); color: var(--amber-text); }
-    .badge-cat { background: var(--slate-bg); color: var(--slate-text); }
+    .badge-past { background: var(--slate-bg); color: var(--slate-text); }
+    .badge-cat { background: #e0f2fe; color: #075985; }
 
     .title { font-size: 0.96rem; font-weight: 700; line-height: 1.35; margin-bottom: 6px; }
     .desc { font-size: 0.83rem; color: #475569; line-height: 1.42; margin-bottom: 10px; }
@@ -185,6 +186,40 @@
       font-size: 0.8rem;
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    /* Paginación */
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 6px 0 16px;
+    }
+    .page-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page-btn:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+    .page-info {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
     }
 
     .empty {
@@ -231,7 +266,7 @@
     </div>
   </header>
 
-  <div class="wrap">
+  <div class="wrap" id="topAnchor">
     <div class="kpis">
       <div class="kpi">
         <div class="kpi-num" id="kpiTotal">0</div>
@@ -248,7 +283,7 @@
     </div>
 
     <div class="panel">
-      <input id="q" class="search-box" type="search" placeholder="Buscar por puesto, institución o palabra clave..." oninput="filtrar()" />
+      <input id="q" class="search-box" type="search" placeholder="Buscar por puesto, institución o palabra clave..." oninput="aplicarFiltros(true)" />
 
       <div class="chips" id="quickChips">
         <button class="chip active" data-chip="ALL" onclick="setChip('ALL', this)">Todas</button>
@@ -258,10 +293,10 @@
       </div>
 
       <div class="selects">
-        <select id="instSelect" onchange="filtrar()">
+        <select id="instSelect" onchange="aplicarFiltros(true)">
           <option value="">Todas las instituciones</option>
         </select>
-        <select id="estadoSelect" onchange="filtrar()">
+        <select id="estadoSelect" onchange="aplicarFiltros(true)">
           <option value="">Todos los estados</option>
           <option value="Abierta">Abiertas (plazo activo)</option>
           <option value="En curso">En curso (exámenes / listas)</option>
@@ -277,6 +312,12 @@
 
     <div id="cards"></div>
 
+    <div class="pagination" id="paginationBar" style="display:none;">
+      <button class="page-btn" id="btnPrev" onclick="cambiarPagina(-1)">← Anterior</button>
+      <span class="page-info" id="pageInfo">Página 1 de 1</span>
+      <button class="page-btn" id="btnNext" onclick="cambiarPagina(1)">Siguiente →</button>
+    </div>
+
     <div class="sources">
       <h2>Sedes oficiales de consulta directa</h2>
       <div class="source-list">
@@ -289,8 +330,37 @@
   </div>
 
   <script>
+    const POR_PAGINA = 15;
     let items = [];
+    let filtrados = [];
+    let paginaActual = 1;
     let chipActivo = "ALL";
+
+    const INSTITUCIONES_BASE = [
+      "Gobierno de Canarias",
+      "Cabildo Insular de Gran Canaria",
+      "Ayuntamiento de Agaete",
+      "Ayuntamiento de Agüimes",
+      "Ayuntamiento de Artenara",
+      "Ayuntamiento de Arucas",
+      "Ayuntamiento de Firgas",
+      "Ayuntamiento de Gáldar",
+      "Ayuntamiento de Ingenio",
+      "Ayuntamiento de La Aldea de San Nicolás",
+      "Ayuntamiento de Las Palmas de Gran Canaria",
+      "Ayuntamiento de Mogán",
+      "Ayuntamiento de Moya",
+      "Ayuntamiento de San Bartolomé de Tirajana",
+      "Ayuntamiento de Santa Brígida",
+      "Ayuntamiento de Santa Lucía de Tirajana",
+      "Ayuntamiento de Santa María de Guía",
+      "Ayuntamiento de Tejeda",
+      "Ayuntamiento de Telde",
+      "Ayuntamiento de Teror",
+      "Ayuntamiento de Valleseco",
+      "Ayuntamiento de Valsequillo",
+      "Ayuntamiento de Vega de San Mateo"
+    ];
 
     async function cargar(forzar = false) {
       const meta = document.getElementById("syncMeta");
@@ -304,7 +374,7 @@
         meta.textContent = `Última actualización automática: ${data.actualizado_utc || "Reciente"}`;
         actualizarKpis();
         rellenarInstituciones();
-        filtrar();
+        aplicarFiltros(true);
       } catch (e) {
         meta.textContent = "Esperando datos de oposiciones.json";
         document.getElementById("cards").innerHTML = `<div class="empty">Aún no hay datos cargados en <strong>oposiciones.json</strong>. Ejecuta el workflow en GitHub Actions para generar el listado.</div>`;
@@ -322,9 +392,14 @@
     function rellenarInstituciones() {
       const sel = document.getElementById("instSelect");
       const actual = sel.value;
-      const unicas = [...new Set(items.map(x => x.institucion).filter(Boolean))].sort();
-      sel.innerHTML = `<option value="">Todas las instituciones (${unicas.length})</option>` +
-        unicas.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join("");
+      const conteo = {};
+      items.forEach(x => {
+        if (x.institucion) conteo[x.institucion] = (conteo[x.institucion] || 0) + 1;
+      });
+
+      const todas = [...new Set([...INSTITUCIONES_BASE, ...Object.keys(conteo)])];
+      sel.innerHTML = `<option value="">Todas las instituciones</option>` +
+        todas.map(i => `<option value="${esc(i)}">${esc(i)} (${conteo[i] || 0})</option>`).join("");
       sel.value = actual;
     }
 
@@ -332,7 +407,7 @@
       chipActivo = chip;
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
-      filtrar();
+      aplicarFiltros(true);
     }
 
     function resetFiltros() {
@@ -341,20 +416,21 @@
       document.getElementById("estadoSelect").value = "";
       chipActivo = "ALL";
       document.querySelectorAll(".chip").forEach((c, idx) => c.classList.toggle("active", idx === 0));
-      filtrar();
+      aplicarFiltros(true);
     }
 
-    function filtrar() {
+    function aplicarFiltros(resetearPagina = false) {
+      if (resetearPagina) paginaActual = 1;
+
       const q = document.getElementById("q").value.trim().toLowerCase();
       const inst = document.getElementById("instSelect").value;
       const estado = document.getElementById("estadoSelect").value;
 
-      const res = items.filter(x => {
+      filtrados = items.filter(x => {
         const titulo = (x.titulo || "").toLowerCase();
         const institucion = x.institucion || "";
         const resumen = (x.resumen || "").toLowerCase();
         const cat = (x.categoria || "").toLowerCase();
-        const est = (x.estado || "").toLowerCase();
 
         if (q && !titulo.includes(q) && !institucion.toLowerCase().includes(q) && !resumen.includes(q)) return false;
         if (inst && institucion !== inst) return false;
@@ -368,33 +444,71 @@
         return true;
       });
 
-      document.getElementById("countText").textContent = `Mostrando ${res.length} de ${items.length} convocatorias`;
-      const cont = document.getElementById("cards");
+      renderizarPagina();
+    }
 
-      if (res.length === 0) {
-        cont.innerHTML = `<div class="empty">No hay convocatorias que coincidan con el filtro actual en <strong>oposiciones.json</strong>.<br>Prueba a pulsar <strong>Limpiar filtros</strong> o revisa las sedes oficiales abajo.</div>`;
+    function cambiarPagina(delta) {
+      const totalPaginas = Math.max(1, Math.ceil(filtrados.length / POR_PAGINA));
+      const nueva = paginaActual + delta;
+      if (nueva < 1 || nueva > totalPaginas) return;
+      paginaActual = nueva;
+      renderizarPagina();
+      document.getElementById("topAnchor").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderizarPagina() {
+      const total = filtrados.length;
+      const totalPaginas = Math.max(1, Math.ceil(total / POR_PAGINA));
+      if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+
+      const inicio = (paginaActual - 1) * POR_PAGINA;
+      const fin = Math.min(inicio + POR_PAGINA, total);
+      const lote = filtrados.slice(inicio, fin);
+
+      document.getElementById("countText").textContent = total === 0
+        ? "Mostrando 0 convocatorias"
+        : `Mostrando ${inicio + 1}-${fin} de ${total} resultados`;
+
+      const cont = document.getElementById("cards");
+      const pagBar = document.getElementById("paginationBar");
+
+      if (total === 0) {
+        pagBar.style.display = "none";
+        cont.innerHTML = `<div class="empty">No hay convocatorias que coincidan con el filtro actual.<br>Prueba a pulsar <strong>Limpiar filtros</strong> o revisa las sedes oficiales abajo.</div>`;
         return;
       }
 
-      cont.innerHTML = res.map(x => {
-        const est = x.estado || "Publicación oficial";
-        const esAbierta = est.toLowerCase().includes("abierto") || est.toLowerCase().includes("convocatoria");
+      cont.innerHTML = lote.map(x => {
+        const est = x.estado || "En curso";
+        let claseEstado = "badge-proc";
+        if (est === "Abierta") claseEstado = "badge-open";
+        else if (est.includes("Pasada")) claseEstado = "badge-past";
+
         return `
           <article class="card">
             <div class="inst-tag">🏛️ ${esc(x.institucion || "Entidad pública")}</div>
             <div class="badges">
-              <span class="badge ${esAbierta ? "badge-open" : "badge-proc"}">${esc(est)}</span>
+              <span class="badge ${claseEstado}">${esc(est)}</span>
               <span class="badge badge-cat">${esc(x.categoria || "Empleo Público")}</span>
             </div>
             <div class="title">${esc(x.titulo || "Sin título")}</div>
             ${x.resumen ? `<div class="desc">${esc(x.resumen)}</div>` : ""}
             <div class="foot">
-              <span>${esc((x.fecha || "").slice(0, 16) || x.fuente || "BOC")}</span>
+              <span>${esc((x.fecha || "").slice(0, 16) || x.fuente || "Oficial")}</span>
               ${x.url ? `<a class="btn-open" href="${esc(x.url)}" target="_blank" rel="noopener">Ver boletín ↗</a>` : ""}
             </div>
           </article>
         `;
       }).join("");
+
+      if (total > POR_PAGINA) {
+        pagBar.style.display = "flex";
+        document.getElementById("pageInfo").textContent = `Página ${paginaActual} de ${totalPaginas}`;
+        document.getElementById("btnPrev").disabled = paginaActual <= 1;
+        document.getElementById("btnNext").disabled = paginaActual >= totalPaginas;
+      } else {
+        pagBar.style.display = "none";
+      }
     }
 
     function esc(str) {
