@@ -1,6 +1,6 @@
 {
-  "actualizado_utc": "2026-12-16 03:43 UTC",
-  "total": 337,
+  "actualizado_utc": "2026-12-16 18:53 UTC",
+  "total": 338,
   "convocatorias": [
     {
       "id": "Ayuntamiento de Arucas::Bases específicas de la convocatoria pública para el ingreso, por el turno libre",
@@ -3092,6 +3092,17 @@
       "fecha": "2026-12-16",
       "resumen": "Publicación detectada en la sede oficial de Ayuntamiento de San Bartolomé de Tirajana.",
       "url": "https://www.maspalomas.com/images/stories/documents/TablonAnuncios/Anuncios/2026/20261214_RRHH_28._BOP_14-12-26_BOLETIN_LIST_DEFINITIVO.pdf"
+    },
+    {
+      "id": "Ayuntamiento de San Bartolomé de Tirajana::Anuncio: Designación de tribunal calificador para la convocatoria de 1 plaza de ",
+      "titulo": "Anuncio: Designación de tribunal calificador para la convocatoria de 1 plaza de empleo de Peón",
+      "institucion": "Ayuntamiento de San Bartolomé de Tirajana",
+      "categoria": "Empleo Público General",
+      "estado": "En curso",
+      "fuente": "Sede / Tablón Municipal",
+      "fecha": "2026-12-16",
+      "resumen": "Publicación detectada en la sede oficial de Ayuntamiento de San Bartolomé de Tirajana.",
+      "url": "https://www.maspalomas.com/images/stories/documents/TablonAnuncios/Anuncios/2026/20261216_RH_DESIGNACION_TRIBUNAL_PEON.pdf"
     },
     {
       "id": "Ayuntamiento de Santa Brígida::81 anuncio 30 - Relación final de puntuaciones del proceso selectivo de 2 plazas",
